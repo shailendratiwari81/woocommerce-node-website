@@ -1,0 +1,14 @@
+{
+  "name": "react-node",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm start --prefix client\" \"npm run server --prefix server\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.11.0",
+    "cors": "^2.8.5"
+  }
+}
