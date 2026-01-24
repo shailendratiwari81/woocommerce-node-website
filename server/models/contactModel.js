@@ -1,7 +1,7 @@
 import db from "../config/db.js";
 
 export const createContact = (name, email, message, callback) => {
-  const sql = "INSERT INTO contacts (name, email, message, created_at) VALUES (?, ?, ?, NOW())";
+  const sql = "INSERT INTO contacts (name, email, message) VALUES (?, ?, ?)";
   db.query(sql, [name, email, message], (err, result) => {
     if (err) {
       console.error("Database error:", err);
@@ -12,7 +12,7 @@ export const createContact = (name, email, message, callback) => {
 };
 
 export const getContacts = (callback) => {
-  const sql = "SELECT * FROM contacts ORDER BY created_at DESC";
+  const sql = "SELECT * FROM contacts ORDER BY name DESC";
   db.query(sql, (err, results) => {
     if (err) {
       console.error("Database error:", err);
@@ -34,7 +34,7 @@ export const deleteContact = (id, callback) => {
 };
 
 export const updateContact = (id, name, email, message, callback) => {
-  const sql = "UPDATE contacts SET name = ?, email = ?, message = ?, updated_at = NOW() WHERE id = ?";
+  const sql = "UPDATE contacts SET name = ?, email = ?, message = ? WHERE id = ?";
   db.query(sql, [name, email, message, id], (err, result) => {
     if (err) {
       console.error("Database error:", err);
